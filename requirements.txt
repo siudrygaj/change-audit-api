@@ -1,4 +1,15 @@
-# The python packages that this API would need. Azure reads this file when the app is deployed and will install them in the cloud.
+# Python packages the API needs. Azure installs these during deployment (remote build).
 
-# azure-functions being the library will connect the python code to the azure functions runtime.
+# Connects the Python code to the Azure Functions runtime
 azure-functions
+
+# DefaultAzureCredential: managed identity in Azure, `az login` on your laptop (Key Vault + SQL)
+azure-identity>=1.19
+# Reads the role API keys from Azure Key Vault
+azure-keyvault-secrets>=4.9
+
+# Azure SQL Database driver (ODBC Driver 18 is pre-installed on Python 3.11+ Function Apps)
+pyodbc>=5.2
+
+# Application Insights via OpenTelemetry: logs, custom events, dependencies, Live Metrics
+azure-monitor-opentelemetry>=1.6.10,<2
