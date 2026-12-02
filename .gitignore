@@ -21,6 +21,7 @@ local.settings.json
 # Generated Files
 # Python will create these automatically when the code is ran.
 __pycache__/
+.pytest_cache/
 *.pyc
 .python_packages/
 # Bruno HTML test report back
