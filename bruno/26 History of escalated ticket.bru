@@ -1,0 +1,29 @@
+meta {
+  name: History of escalated ticket
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/changes/{{agingId}}/history
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("CREATE then ESCALATE", function() {
+    expect(res.body.map(h => h.action)).to.eql(['CREATE', 'ESCALATE']);
+  });
+
+  test("by automation", function() {
+    expect(res.body[1].actorRole).to.equal('automation');
+  });
+}

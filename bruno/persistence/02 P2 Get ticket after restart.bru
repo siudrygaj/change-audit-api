@@ -1,0 +1,29 @@
+meta {
+  name: P2 Get ticket after restart
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/changes/{{persistId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("same ticket survived restart", function() {
+    expect(res.body.ticketId).to.equal('CHG-40001');
+  });
+}
+
+docs {
+  Step 2: after the restart, the same id still returns the record -> it lives in Azure SQL, not memory.
+}

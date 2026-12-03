@@ -1,0 +1,29 @@
+meta {
+  name: Purge all tickets (admin)
+  type: http
+  seq: 0
+}
+
+delete {
+  url: {{baseUrl}}/changes
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{adminKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("reports deletedCount", function() {
+    expect(res.body.deletedCount).to.be.a('number');
+  });
+}
+
+docs {
+  Setup: admin-only purge for a clean run. Needs ALLOW_PURGE=true. History rows are kept (PURGE).
+}

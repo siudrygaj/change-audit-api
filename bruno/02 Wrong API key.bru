@@ -1,7 +1,7 @@
 meta {
-  name: 02 Wrong API key
+  name: Wrong API key
   type: http
-  seq: 3
+  seq: 2
 }
 
 get {
@@ -11,7 +11,11 @@ get {
 }
 
 headers {
-  X-API-Key: wrong-key
+  X-API-Key: {{wrongKey}}
+}
+
+script:pre-request {
+  bru.setVar("wrongKey", "this-is-not-a-valid-key");
 }
 
 tests {
@@ -21,5 +25,5 @@ tests {
 }
 
 docs {
-  Invalid API key. Expected: 401.
+  Invalid key (value is a dummy, not a real key). Expected 401.
 }

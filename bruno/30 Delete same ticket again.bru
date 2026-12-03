@@ -1,7 +1,7 @@
 meta {
-  name: 17 Delete same ticket again
+  name: Delete same ticket again
   type: http
-  seq: 18
+  seq: 30
 }
 
 delete {
@@ -11,15 +11,11 @@ delete {
 }
 
 headers {
-  X-API-Key: {{apiKey}}
+  X-API-Key: {{adminKey}}
 }
 
 tests {
   test("status is 404", function() {
     expect(res.status).to.equal(404);
   });
-}
-
-docs {
-  Already deleted. Expected: 404.
 }

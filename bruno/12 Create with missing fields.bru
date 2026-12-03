@@ -1,0 +1,32 @@
+meta {
+  name: Create with missing fields
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-10009",
+    "system": "SAP ECC"
+  }
+}
+
+tests {
+  test("status is 400", function() {
+    expect(res.status).to.equal(400);
+  });
+
+  test("lists problems", function() {
+    expect(res.body.details).to.include('deployedBy is required');
+  });
+}

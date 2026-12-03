@@ -1,0 +1,29 @@
+meta {
+  name: Validate again (idempotent)
+  type: http
+  seq: 25
+}
+
+patch {
+  url: {{baseUrl}}/changes/validate
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{automationKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("updatedCount is 0", function() {
+    expect(res.body.updatedCount).to.equal(0);
+  });
+}
+
+docs {
+  Nothing new qualifies, so 0 - a valid outcome.
+}

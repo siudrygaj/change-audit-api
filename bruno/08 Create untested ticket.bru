@@ -1,0 +1,48 @@
+meta {
+  name: Create untested ticket
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-10004",
+    "system": "Workday",
+    "description": "Update payroll tax tables for 2027",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": false
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+script:post-response {
+  bru.setVar("untestedId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("Exception / Medium", function() {
+    expect(res.body.controlResult).to.equal('Exception'); expect(res.body.riskRating).to.equal('Medium');
+  });
+}

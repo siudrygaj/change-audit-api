@@ -1,0 +1,44 @@
+meta {
+  name: Automation cannot create
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{automationKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-99999",
+    "system": "Active Directory",
+    "description": "Change",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": true
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+tests {
+  test("status is 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}
+
+docs {
+  Least privilege: the Logic App's key can only read + validate. Expected 403.
+}

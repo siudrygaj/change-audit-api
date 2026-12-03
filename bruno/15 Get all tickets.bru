@@ -1,25 +1,25 @@
 meta {
-  name: 00 Purge all tickets
+  name: Get all tickets
   type: http
-  seq: 1
+  seq: 15
 }
 
-delete {
+get {
   url: {{baseUrl}}/changes
   body: none
   auth: none
 }
 
 headers {
-  X-API-Key: {{apiKey}}
+  X-API-Key: {{analystKey}}
 }
 
 tests {
   test("status is 200", function() {
     expect(res.status).to.equal(200);
   });
-}
 
-docs {
-  Setup: empties the in-memory repository so every run starts clean.
+  test("7 tickets", function() {
+    expect(res.body.length).to.equal(7);
+  });
 }

@@ -1,0 +1,47 @@
+meta {
+  name: Create same-day unauthorized
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-10003",
+    "system": "Workday",
+    "description": "Hotfix payroll export",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{sameDay}}T15:00:00Z",
+    "deployedAt": "{{sameDay}}T09:00:00Z",
+    "tested": true
+  }
+}
+
+script:pre-request {
+  bru.setVar("sameDay", new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10));
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("UNAUTHORIZED found", function() {
+    expect(res.body.exceptions.map(e => e.code)).to.include('UNAUTHORIZED');
+  });
+}
+
+docs {
+  Feedback fix: deployed 09:00, approved 15:00 the SAME day. Timestamps catch it; dates alone could not.
+}

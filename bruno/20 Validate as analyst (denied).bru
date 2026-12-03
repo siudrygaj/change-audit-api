@@ -1,0 +1,21 @@
+meta {
+  name: Validate as analyst (denied)
+  type: http
+  seq: 20
+}
+
+patch {
+  url: {{baseUrl}}/changes/validate
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}

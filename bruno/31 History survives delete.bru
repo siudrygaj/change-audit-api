@@ -1,0 +1,25 @@
+meta {
+  name: History survives delete
+  type: http
+  seq: 31
+}
+
+get {
+  url: {{baseUrl}}/changes/{{cleanId}}/history
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("CREATE then DELETE", function() {
+    expect(res.body.map(h => h.action)).to.eql(['CREATE', 'DELETE']);
+  });
+}

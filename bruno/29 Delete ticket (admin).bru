@@ -1,7 +1,7 @@
 meta {
-  name: 16 Delete ticket
+  name: Delete ticket (admin)
   type: http
-  seq: 17
+  seq: 29
 }
 
 delete {
@@ -11,15 +11,11 @@ delete {
 }
 
 headers {
-  X-API-Key: {{apiKey}}
+  X-API-Key: {{adminKey}}
 }
 
 tests {
   test("status is 200", function() {
     expect(res.status).to.equal(200);
   });
-}
-
-docs {
-  Delete the compliant ticket. Expected: 200.
 }

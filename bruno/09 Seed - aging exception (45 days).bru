@@ -1,0 +1,52 @@
+meta {
+  name: Seed - aging exception (45 days)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-30001",
+    "system": "Oracle EBS",
+    "description": "Change GL close job schedule",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": false
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 46 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 45 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+script:post-response {
+  bru.setVar("agingId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("not escalated yet", function() {
+    expect(res.body.escalated).to.equal(false);
+  });
+}
+
+docs {
+  Validation seed 1: open exception deployed 45 days ago -> SHOULD be escalated.
+}

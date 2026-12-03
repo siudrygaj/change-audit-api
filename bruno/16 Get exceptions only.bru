@@ -1,0 +1,25 @@
+meta {
+  name: Get exceptions only
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/changes?result=Exception
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("all Exception", function() {
+    res.body.forEach(t => expect(t.controlResult).to.equal('Exception'));
+  });
+}

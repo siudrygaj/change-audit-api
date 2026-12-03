@@ -1,0 +1,42 @@
+meta {
+  name: Validate (automation key)
+  type: http
+  seq: 21
+}
+
+patch {
+  url: {{baseUrl}}/changes/validate
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{automationKey}}
+}
+
+script:post-response {
+  bru.setVar("validationTimestamp", res.body.timestamp);
+  bru.setVar("validationRunId", res.body.runId);
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("updatedCount is 1", function() {
+    expect(res.body.updatedCount).to.equal(1);
+  });
+
+  test("only CHG-30001 changed", function() {
+    expect(res.body.updatedTicketIds).to.eql(['CHG-30001']);
+  });
+
+  test("timestamp has zone", function() {
+    expect(res.body.timestamp).to.match(/Z$/);
+  });
+}
+
+docs {
+  Batch rule. 7 evaluated, only the 45-day-old open exception changes -> updatedCount 1.
+}

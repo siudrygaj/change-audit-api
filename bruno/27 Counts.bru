@@ -1,0 +1,25 @@
+meta {
+  name: Counts
+  type: http
+  seq: 27
+}
+
+get {
+  url: {{baseUrl}}/counts
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("totals", function() {
+    expect(res.body.total).to.equal(7); expect(res.body.escalated).to.equal(1);
+  });
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Get one ticket
+  type: http
+  seq: 17
+}
+
+get {
+  url: {{baseUrl}}/changes/{{cleanId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("right ticket", function() {
+    expect(res.body.ticketId).to.equal('CHG-10001');
+  });
+}

@@ -1,0 +1,29 @@
+meta {
+  name: After - aging ticket escalated
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/changes/{{agingId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("escalated", function() {
+    expect(res.body.escalated).to.equal(true);
+  });
+
+  test("stamped with run", function() {
+    expect(res.body.escalatedOn).to.equal(bru.getVar('validationTimestamp')); expect(res.body.escalationRunId).to.equal(bru.getVar('validationRunId'));
+  });
+}

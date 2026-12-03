@@ -1,0 +1,48 @@
+meta {
+  name: P1 Create ticket before restart
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-40001",
+    "system": "Azure AD",
+    "description": "Persistence test ticket",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": true
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+script:post-response {
+  bru.setVar("persistId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Step 1: create, note the id. Then restart the Function App in the portal (Overview > Restart).
+}

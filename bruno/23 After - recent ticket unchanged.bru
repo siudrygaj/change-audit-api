@@ -1,0 +1,25 @@
+meta {
+  name: After - recent ticket unchanged
+  type: http
+  seq: 23
+}
+
+get {
+  url: {{baseUrl}}/changes/{{recentId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("not escalated", function() {
+    expect(res.body.escalated).to.equal(false);
+  });
+}

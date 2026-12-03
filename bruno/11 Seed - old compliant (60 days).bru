@@ -1,0 +1,48 @@
+meta {
+  name: Seed - old compliant (60 days)
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-30003",
+    "system": "Oracle EBS",
+    "description": "Rotate service account password",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": true
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 61 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+script:post-response {
+  bru.setVar("oldOkId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Validation seed 3: old but Compliant -> should NOT change.
+}

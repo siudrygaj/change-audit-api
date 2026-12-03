@@ -1,0 +1,25 @@
+meta {
+  name: Delete as analyst (denied)
+  type: http
+  seq: 28
+}
+
+delete {
+  url: {{baseUrl}}/changes/{{cleanId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}
+
+docs {
+  Segregation of duties: analysts create/edit, only admins delete.
+}

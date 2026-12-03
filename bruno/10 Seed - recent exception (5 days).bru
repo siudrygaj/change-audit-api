@@ -1,0 +1,48 @@
+meta {
+  name: Seed - recent exception (5 days)
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "CHG-30002",
+    "system": "Oracle EBS",
+    "description": "Add new cost center",
+    "approvedBy": "msmith",
+    "developedBy": "tnguyen",
+    "deployedBy": "rpatel",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": false
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 6 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 5 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+script:post-response {
+  bru.setVar("recentId", res.body.id);
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+}
+
+docs {
+  Validation seed 2: open exception but only 5 days old -> should NOT change.
+}

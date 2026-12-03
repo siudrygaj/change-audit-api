@@ -1,0 +1,52 @@
+meta {
+  name: Create SoD violation (messy whitespace)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/changes
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+body:json {
+  {
+    "ticketId": "  chg-10002 ",
+    "system": "SAP ECC",
+    "description": "Update vendor payment approval workflow",
+    "approvedBy": "msmith",
+    "developedBy": "  AKumar ",
+    "deployedBy": "akumar",
+    "approvedAt": "{{approvedAt}}",
+    "deployedAt": "{{deployedAt}}",
+    "tested": true
+  }
+}
+
+script:pre-request {
+  bru.setVar("approvedAt", new Date(Date.now() - 10 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+  bru.setVar("deployedAt", new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10) + "T09:00:00Z");
+}
+
+tests {
+  test("status is 201", function() {
+    expect(res.status).to.equal(201);
+  });
+
+  test("ticketId normalized", function() {
+    expect(res.body.ticketId).to.equal('CHG-10002');
+  });
+
+  test("SOD_VIOLATION found", function() {
+    expect(res.body.exceptions.map(e => e.code)).to.include('SOD_VIOLATION');
+  });
+}
+
+docs {
+  Feedback fix: names are trimmed + case-folded before comparing, so '  AKumar ' == 'akumar'.
+}

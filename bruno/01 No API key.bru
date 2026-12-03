@@ -1,7 +1,7 @@
 meta {
-  name: 01 No API key
+  name: No API key
   type: http
-  seq: 2
+  seq: 1
 }
 
 get {
@@ -14,8 +14,12 @@ tests {
   test("status is 401", function() {
     expect(res.status).to.equal(401);
   });
+
+  test("operationId returned", function() {
+    expect(res.body.operationId).to.be.a('string');
+  });
 }
 
 docs {
-  No X-API-Key header. Expected: 401.
+  No X-API-Key header. Expected 401 + operationId to find it in App Insights.
 }

@@ -1,0 +1,25 @@
+meta {
+  name: Analyst cannot purge
+  type: http
+  seq: 3
+}
+
+delete {
+  url: {{baseUrl}}/changes
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 403", function() {
+    expect(res.status).to.equal(403);
+  });
+}
+
+docs {
+  Role check: a valid analyst key may not purge. Expected 403 (authenticated, not authorized).
+}

@@ -1,0 +1,25 @@
+meta {
+  name: After - old compliant unchanged
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/changes/{{oldOkId}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-API-Key: {{analystKey}}
+}
+
+tests {
+  test("status is 200", function() {
+    expect(res.status).to.equal(200);
+  });
+
+  test("not escalated", function() {
+    expect(res.body.escalated).to.equal(false);
+  });
+}
