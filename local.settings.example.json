@@ -1,8 +1,17 @@
 {
   "IsEncrypted": false,
   "Values": {
-    "AzureWebJobsStorage": "",
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "FUNCTIONS_WORKER_RUNTIME": "python",
-    "API_KEY": "REPLACE-WITH-A-LONG-RANDOM-VALUE"
+
+    "KEY_VAULT_URI": "https://<your-key-vault>.vault.azure.net/",
+    "SQL_SERVER": "<your-sql-server>.database.windows.net",
+    "SQL_DATABASE": "sqldb-change-auditor",
+
+    "ESCALATION_DAYS": "30",
+    "KEY_CACHE_SECONDS": "300",
+    "ALLOW_PURGE": "false",
+
+    "APPLICATIONINSIGHTS_CONNECTION_STRING": ""
   }
 }
