@@ -4,7 +4,7 @@ An Azure Functions REST API (Python) that stores IT change tickets in **Azure SQ
 ITGC change-management controls, and **escalates aging control exceptions** in a batch run started by an **Azure Logic App**.
 API keys live in **Azure Key Vault**, and everything is monitored in **Application Insights** and a custom **Azure Dashboard**.
 
-CS-432 / CY-421 Cloud Computing, Fall 2026, Jakob Siudryga. The repository is **private**; the instructor is a collaborator. It holds no secrets: key values exist only in Key Vault.
+CS-432 / CY-421 Cloud Computing, Fall 2026, Jakob Siudryga. The repository is **public**; the instructor is a collaborator. It holds no secrets: key values exist only in Key Vault.
 
 | | |
 |---|---|
